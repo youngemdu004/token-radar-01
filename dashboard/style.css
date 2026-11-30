@@ -1,0 +1,88 @@
+/* Token Launch Radar: one palette, held everywhere.
+   Ink background, slate panels, amber for value, teal for growth, rust for decline.
+   No webfonts, no images, no network: the system type stack and tabular numbers do the work. */
+:root {
+  --ink: #0b0f14;
+  --panel: #12181f;
+  --panel-2: #171f28;
+  --line: #243040;
+  --text: #dbe4ee;
+  --muted: #8fa1b5;
+  --faint: #5f7186;
+  --amber: #e8b33c;
+  --teal: #3ec6a7;
+  --rust: #e0684f;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font: 15px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+main { max-width: 1260px; margin: 0 auto; padding: 28px 22px 48px; }
+a { color: var(--amber); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font-size: 27px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin: 26px 0 10px; }
+h3 { font-size: 15px; margin: 18px 0 8px; }
+p { margin: 0 0 10px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pos { color: var(--teal); }
+.neg { color: var(--rust); }
+
+/* Header and the stat strip */
+.kicker { color: var(--amber); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 8px; }
+.lede { color: var(--muted); max-width: 76ch; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0 6px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+.stat .v { font-size: 21px; font-weight: 700; }
+.stat .k { color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+nav.tabs { display: flex; gap: 6px; margin: 16px 0 4px; flex-wrap: wrap; }
+nav.tabs a { padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 14px; }
+nav.tabs a.on { background: var(--amber); border-color: var(--amber); color: #161006; font-weight: 700; }
+
+/* Toolbar and the model sandbox */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 10px; }
+.toolbar input[type="search"], .toolbar select {
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 14px;
+}
+.toolbar input[type="search"] { min-width: 210px; }
+.sandbox { background: var(--panel); border: 1px dashed var(--line); border-radius: var(--radius); padding: 10px 14px; margin: 10px 0; }
+.sandbox label { color: var(--muted); font-size: 13px; margin-right: 14px; }
+.sandbox input[type="range"] { vertical-align: middle; accent-color: var(--amber); }
+.sandbox .val { color: var(--amber); font-weight: 700; }
+
+/* The board */
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+th, td { padding: 8px 11px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--faint); background: var(--panel-2); white-space: nowrap; }
+th.sortable { cursor: pointer; color: var(--muted); }
+th.sortable:hover { color: var(--amber); }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #182130; }
+td.rank { font-weight: 700; color: var(--amber); }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--amber); color: var(--amber); margin-left: 7px; vertical-align: 2px; }
+.tag.early { border-color: var(--faint); color: var(--muted); }
+.band { color: var(--faint); font-size: 13px; }
+.chains { color: var(--muted); font-size: 13px; }
+
+/* Detail view */
+.back { display: inline-block; margin-bottom: 10px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 14px 0; }
+table.kv td:first-child { color: var(--faint); width: 210px; }
+ol.steps { margin: 6px 0 0; padding-left: 22px; }
+ol.steps li { margin-bottom: 9px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* Method view */
+.method { max-width: 82ch; }
+.method code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+.formula { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 6px; padding: 10px 14px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13.5px; overflow-x: auto; white-space: pre; }
+footer { margin-top: 34px; color: var(--faint); font-size: 13px; border-top: 1px solid var(--line); padding-top: 12px; }
